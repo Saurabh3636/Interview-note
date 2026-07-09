@@ -1,0 +1,9 @@
+Method Reference in Java 8 ⭐⭐⭐⭐
+
+A Method Reference is a shorthand way of writing a Lambda Expression when the lambda only calls an existing method.
+
+
+Method Reference
+names.forEach(System.out::println);
+
+Here System.out::println is a Method Reference.

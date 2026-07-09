@@ -1,0 +1,152 @@
+1) List vs Set vs Map
+
+| Feature         | List            | Set                       | Map                       |
+| --------------- | --------------- | ------------------------- | ------------------------- |
+| Stores          | Elements        | Unique Elements           | Key-Value Pairs           |
+| Duplicates      | ✅ Allowed       | ❌ Not Allowed             | Keys ❌, Values ✅          |
+| Order           | Maintains order | Depends on implementation | Depends on implementation |
+| Access by Index | ✅ Yes           | ❌ No                      | ❌ No                      |
+| Key-Value Pair  | ❌ No            | ❌ No                      | ✅ Yes                     |
+
+1. List
+Ordered collection.
+Allows duplicate elements.
+Access using index
+
+List<String> list = new ArrayList<>();
+list.add("Java");
+list.add("Spring");
+list.add("Java");
+
+2. Set
+Does not allow duplicates.
+Mainly used when uniqueness is required.
+
+Example:
+
+Set<String> set = new HashSet<>();
+set.add("Java");
+set.add("Spring");
+set.add("Java");
+
+
+3. Map
+Stores data as Key-Value pairs.
+Keys must be unique.
+Values can be duplicate.
+
+Example:
+
+Map<Integer,String> map = new HashMap<>();
+
+map.put(1,"Java");
+map.put(2,"Spring");
+map.put(1,"Microservices");
+
+
+
+================================================================================================
+
+
+2) Why does Map not extend Collection?
+
+Because Collection stores only individual objects, whereas Map stores data as key-value pairs, so its structure is different from List and Set.
+
+
+
+==========================================================================================
+3)ArrayList vs LinkedList
+
+
+| Feature            | ArrayList     | LinkedList                            |
+| ------------------ | ------------- | ------------------------------------- |
+| Internal Structure | Dynamic Array | Doubly Linked List                    |
+| Random Access      | ✅ Fast O(1)   | ❌ Slow O(n)                           |
+| Insert at End      | ✅ O(1)        | ✅ O(1)                                |
+| Insert in Middle   | ❌ O(n)        | ✅ O(1)* (if node reference available) |
+| Delete in Middle   | ❌ O(n)        | ✅ O(1)* (if node reference available) |
+| Memory Usage       | Less          | More (stores prev & next pointers)    |
+| Iteration          | Faster        | Slower                                |
+
+
+3) HashMap vs Hashtable vs ConcurrentHashMap
+
+| Feature         | HashMap     | Hashtable         | ConcurrentHashMap          |
+| --------------- | ----------- | ----------------- | -------------------------- |
+| Thread Safe     | ❌ No        | ✅ Yes             | ✅ Yes                      |
+| Performance     | Fastest     | Slow              | Fast                       |
+| Null Key        | ✅ 1 allowed | ❌ Not allowed     | ❌ Not allowed              |
+| Null Value      | ✅ Multiple  | ❌ Not allowed     | ❌ Not allowed              |
+| Synchronization | None        | Entire map locked | Bucket-level locking + CAS |
+| Introduced      | Java 1.2    | Legacy            | Java 5                     |
+
+
+4)HashMap internal working (must know!)
+
+
+HashMap stores data in Key-Value pairs.
+
+Step 1: Calculate HashCode
+Step 2: Find Bucket Index
+Step 3: Collision Handling
+========================================================================================================
+5)  Fail-Fast vs Fail-Safe Iterator
+
+Why?
+
+When an iterator is created, it stores the collection's modCount.
+expectedModCount == modCount
+
+Fail-Fast iterator
+A Fail-Fast iterator throws a ConcurrentModificationException if the collection is modified while iterating.
+
+Fail-Safe Iterator
+
+A Fail-Safe iterator works on a copy/snapshot of the collection.
+
+If the collection is modified during iteration, no exception is thrown.
+
+| Feature                         | Fail-Fast                         | Fail-Safe                               |
+| ------------------------------- | --------------------------------- | --------------------------------------- |
+| Checks collection modification? | ✅ Yes                             | ❌ No                                    |
+| Throws Exception?               | ✅ ConcurrentModificationException | ❌ No                                    |
+| Works on                        | Original Collection               | Copy/Snapshot                           |
+| Performance                     | Faster                            | More memory usage                       |
+| Examples                        | ArrayList, HashMap, HashSet       | ConcurrentHashMap, CopyOnWriteArrayList |
+
+=========================================================================================================================
+6) What happens when two threads access same object?
+
+7)List → ArrayList, LinkedList
+8)Set → HashSet, TreeSet
+9)Map → HashMap, TreeMap
+10)  Why HashMap is not thread-safe?
+
+11) HashMap vs ConcurrentHashMap
+
+12) HashSet internal working
+
+13) equals() vs hashCode()
+14) Hash Collision
+15) Comparable vs Comparator
+
+Comparable
+Used when a class has a default sorting order.
+
+Comparator
+Used when you want custom sorting.
+
+| Feature            | Comparable              | Comparator     |
+| ------------------ | ----------------------- | -------------- |
+| Package            | `java.lang`             | `java.util`    |
+| Method             | `compareTo()`           | `compare()`    |
+| Sorting Type       | Natural/Default Sorting | Custom Sorting |
+| Modify Class?      | ✅ Yes                   | ❌ No           |
+| Number of Sortings | One                     | Multiple       |
+
+
+
+
+
+
+

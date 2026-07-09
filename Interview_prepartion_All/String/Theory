@@ -1,0 +1,306 @@
+✅ == vs .equals()
+✅ String immutability (why String is immutable)
+✅ String vs StringBuilder vs StringBuffer
+✅ Wrapper classes & Autoboxing
+String pool concept-
+🔹 1. What is String in Java (Basic but must be strong)
+A String in Java is a sequence of characters, and it is immutable (cannot be changed once created).
+
+----------------------------------------------------
+
+🔹 2. Why String is Immutable (VERY IMPORTANT)
+
+👉Security (used in URLs, DB connections, file paths)
+
+If strings could be changed after creation, it could lead to serious vulnerabilities.
+
+Example:
+A string used as a filename, URL, or database query might be altered unexpectedly.
+
+Immutability ensures:
+
+Once created, the value cannot be tampered with.
+Safe usage in sensitive contexts like file paths, network connections, etc.
+
+👉Thread-safe (no synchronization needed)
+In multi-threaded programs, multiple threads may access the same string.
+
+Because strings are immutable :
+
+No thread can modify it
+No need for synchronization
+
+
+
+👉String pool optimization (memory saving)
+String a = "hello";
+String b = "hello";
+Instead of creating two objects:
+
+Both a and b refer to the same memory
+
+This is only safe because the string cannot change.
+
+
+👉Hashcode caching (used in HashMap)
+
+👉 Hashing & Performance
+   
+Example in Java:
+
+Hash value is computed once
+If string could change, hash would break
+
+Immutability ensures:
+
+Consistent hash values
+Faster lookups
+
+👉Strings are immutable because it makes programs:
+
+Safer 🔒
+Faster ⚡
+Easier to manage in memory 🧠
+Reliable in concurrent environments 🔁
+----------------------------------------------------------------------
+🔹 3. String Pool (Must Know)
+In Java, the String Constant Pool is a special memory area inside the heap where unique string literals
+ are stored to save memory and improve performance.
+
+String literal
+🔸 How it works
+
+When you create a string using a literal:
+
+String a = "hello";
+String b = "hello";
+
+👉 Only one object "hello" is created in the pool
+👉 Both a and b point to the same reference
+🔸 Why it exists
+1. Memory Optimization
+No duplicate objects for same value
+Saves heap space
+2. Performance
+Reuse existing strings
+Faster comparisons using reference (== sometimes works)
+
+🔸 Difference: Literal vs new
+String a = "hello";          // goes to String Pool
+String b = new String("hello"); // creates new object in heap
+
+
+
+
+-------------------------------------------------------------------------
+
+🔹 4. == vs equals() (MOST ASKED)
+
+👉 Example:
+
+String s1 = "Hello";
+String s2 = new String("Hello");
+
+System.out.println(s1 == s2);      // false (reference check)
+System.out.println(s1.equals(s2)); // true (value check)
+
+✔ == → compares memory reference
+✔ equals() → compares content
+
+
+-----------------------------------------------------------------------
+
+🔹 5. String vs StringBuilder vs StringBuffer
+| Feature     | String             | StringBuilder | StringBuffer |
+| ----------- | ------------------ | ------------- | ------------ |
+| Mutability  | ❌ Immutable       | ✅ Mutable  | ✅ Mutable    |
+| Thread-safe | ✅ Yes             | ❌ No       | ✅ Yes        |
+| Performance | ❌ Slow            | ✅ Fast     | ⚠️ Medium    |
+| Memory      | More (new objects) | Less          | Less         |
+
+👉 Use:
+
+StringBuilder → best for performance
+StringBuffer → when thread safety needed
+
+--------------------------------------------------------------------------
+
+
+
+🔹 6. Important String Methods (must remember)
+
+👉 Common ones:
+
+length()
+charAt()
+substring()
+equals()
+equalsIgnoreCase()
+toUpperCase()
+toLowerCase()
+trim()
+replace()
+split()
+contains()
+startsWith()
+endsWith()
+
+
+-------------------------------------------------------
+
+Heap vs Stack vs String Pool
+
+
+🧠 1. Stack Memory
+
+👉 Used for:
+
+Method calls
+Local variables
+Reference variables (not objects)
+
+👉 Key points:
+
+Each thread has its own stack
+Fast access (LIFO – Last In First Out)
+Automatically cleared when method ends
+
+👉 Example:
+
+void method() {
+    int x = 10;        // stored in stack
+    String s = "Hello"; // reference stored in stack
+}
+🧠 2. Heap Memory
+
+👉 Used for:
+
+Objects
+Instance variables
+
+👉 Key points:
+
+Shared across threads
+Managed by Garbage Collector
+Slower than stack
+
+👉 Example:
+
+String s = new String("Hello");
+
+✔ Object "Hello" (via new) is created in heap
+
+🧠 3. String Constant Pool (SCP)
+
+👉 Used for:
+
+Storing unique string literals
+
+👉 Location:
+
+Inside Heap (special area)
+
+👉 Key points:
+
+Avoids duplicate strings
+Improves memory efficiency
+Strings are reused
+🔥 How They Work Together (Important)
+
+👉 Example:
+
+String s1 = "Hello";
+String s2 = new String("Hello");
+Step-by-step:
+✔ String s1 = "Hello";
+"Hello" → stored in String Pool
+s1 → reference stored in Stack
+✔ String s2 = new String("Hello");
+"Hello" → already exists in pool (no new pool object)
+New object → created in Heap
+s2 → reference stored in Stack
+🎯 Diagram (mental picture)
+
+Stack Memory        Heap Memory
+-------------       -------------------------
+s1  -----------→    "Hello" (String Pool)
+
+s2  -----------→    Object ("Hello") in Heap
+                        |
+                        → points to pool value
+
+-----------------------------------------------------------------------------------------
+2. intern() Method (Tricky Question)
+String s1 = new String("hello");
+String s2 = s1.intern();
+
+👉 interviewer asks:
+
+Where is s2 stored?
+Will s1 == s2 be true?
+
+
+✔ Answer:
+
+s2 → points to String Pool
+s1 → heap object
+s1 == s2 → false
+
+👉 If:
+
+String s3 = "hello";
+System.out.println(s2 == s3); // true
+------------------------------------------------------------------------------------------
+
+
+🔹 6. Edge Cases (They test thinking) 
+
+👉 Example questions:
+
+What if String is null?
+Difference between "" and null
+equals() vs equalsIgnoreCase()
+
+
+
+-----------------------------------------------------------------------------------------------
+
+🔹 7. Wrapper Classes & Autoboxing (you mentioned but didn’t cover)
+
+You should know:
+
+Integer a = 100;
+Integer b = 100;
+
+System.out.println(a == b); // true (cached)
+Integer x = 200;
+Integer y = 200;
+
+System.out.println(x == y); // false
+
+👉 Reason: Integer cache (-128 to 127)
+
+🎯 Best Interview Answer (Short Version)
+
+Stack stores method calls and references, Heap stores objects, and
+ String Pool is a special area in Heap that stores unique string literals to optimize memory.
+ When we create a string using a literal, it goes to the pool, but using new creates a separate object in the heap.
+
+-------------------------------------------------------------------------------------------
+
+🔹 8. Real Interview Twist Question
+
+👉 “Why String is used as key in HashMap?”
+
+Expected:
+
+Immutable → hashcode doesn’t change
+Efficient lookup
+
+------------------------------------------------
+Wrapper classes
+
+int x = 10;
+Integer obj = Integer.valueOf(x); // wrapping
+
+Wrapper classes are used to convert primitive data types into objects.

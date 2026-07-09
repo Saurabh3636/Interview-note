@@ -1,0 +1,41 @@
+ ⭐⭐⭐ Parallel Stream ⭐⭐⭐
+
+
+ A Parallel Stream processes elements concurrently using multiple threads from the ForkJoinPool.
+
+ It is used to improve performance when processing large amounts of data.
+
+
+ When to Use Parallel Streams?
+
+✅ Large datasets
+
+✅ CPU-intensive operations
+
+✅ Independent operations
+
+
+
+⭐Sequential Stream
+
+list.stream()
+    .forEach(System.out::println);
+
+✅ Uses one thread.
+
+⭐ Parallel Stream
+
+list.parallelStream()
+    .forEach(System.out::println);
+
+✅Uses multiple threads.
+✅Parallel Stream does NOT guarantee order.
+
+
+| Stream                | Parallel Stream       |
+| --------------------- | --------------------- |
+| Single thread         | Multiple threads      |
+| Sequential processing | Concurrent processing |
+| Predictable order     | Order not guaranteed  |
+| Lower overhead        | Higher overhead       |
+| Good for small data   | Good for large data   |

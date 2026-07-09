@@ -1,0 +1,30 @@
+⭐⭐ Streams in Java 8 ⭐⭐
+
+
+A Stream is a sequence of elements that supports operations such as filtering, mapping, sorting,
+ and collecting data in a functional style.
+
+
+Streams do not store data. They process data from collections like List, Set, etc.
+
+
+⭐Intermediate vs Terminal Operations
+Intermediate Operations
+
+(Return a Stream)
+
+filter()
+map()
+sorted()
+distinct()
+limit()
+
+Terminal Operations
+
+(Produce Result)
+
+forEach()
+collect()
+count()
+findFirst()
+reduce()

@@ -1,0 +1,18 @@
+⭐⭐⭐⭐ Optional in Java 8 ⭐⭐⭐⭐⭐
+
+What is Optional?
+
+Optional is a container object introduced in Java 8 that may or may not contain a value.
+
+It is mainly used to avoid NullPointerException (NPE).
+
+
+
+Optional<String> name = Optional.ofNullable(null);
+
+System.out.println(name.orElse("Default"));
+///Instead of throwing an exception, it returns a default value.
+
+Methods are :
+
+of(), ofNullable(), isPresent(), ifPresent(), orElse(), and orElseGet()

@@ -1,0 +1,91 @@
+Interview Questions
+What is Java 8?
+What is Functional Interface?
+What is Lambda Expression?
+What is Stream API?
+Difference between map and flatMap?
+Difference between findFirst and findAny?
+Difference between peek and forEach?
+What is Optional?
+Difference between orElse and orElseGet?
+What is Parallel Stream?
+
+Priority Order (Most Asked)
+Streams ⭐⭐⭐⭐⭐
+Functional Interfaces ⭐⭐⭐⭐⭐
+Lambda ⭐⭐⭐⭐⭐
+Optional ⭐⭐⭐⭐
+Method Reference ⭐⭐⭐⭐
+Date & Time API ⭐⭐⭐
+Parallel Stream ⭐⭐⭐
+
+=============================================
+
+Lambda Expressions – Enables functional programming style.
+Functional Interfaces – Interfaces with a single abstract method.
+Stream API – Simplifies collection processing.
+Method References – Shorter way to call methods.
+Optional Class – Helps avoid NullPointerException.
+Default and Static Methods in Interfaces.
+New Date and Time API (LocalDate, LocalTime, LocalDateTime).
+
+
+====================================================================================
+
+⭐⭐⭐Functional Interfaces ⭐⭐⭐
+
+
+An interface with only one abstract method. It can have default and static methods.
+
+✅ Only one abstract method is allowed.
+
+✅ Can have multiple default and static methods.
+
+✅ @FunctionalInterface annotation is optional but recommended.
+
+@FunctionalInterface
+interface Test {
+    void print();
+
+    default void show() {
+        System.out.println("Default Method");
+    }
+
+    static void display() {
+        System.out.println("Static Method");
+    }
+}
+
+⭐Built-in Functional Interfaces (Very Important for Interviews)
+
+| Interface       | Method              | Purpose            |
+| --------------- | ------------------- | ------------------ |
+| `Predicate<T>`  | `boolean test(T t)` | Condition checking |
+| `Function<T,R>` | `R apply(T t)`      | Transform data     |
+| `Consumer<T>`   | `void accept(T t)`  | Consume data       |
+| `Supplier<T>`   | `T get()`           | Supply data        |
+
+
+
+Runnable
+Callable
+Comparator
+Comparable
+
+
+
+
+
+
+Q: Is @FunctionalInterface mandatory?
+
+A: No, it is optional. The interface is considered functional as long as it has only one abstract method. The annotation simply provides compile-time checking.
+
+interface Test {
+    void print();
+}
+
+This is still a Functional Interface even without @FunctionalInterface.
+
+
+

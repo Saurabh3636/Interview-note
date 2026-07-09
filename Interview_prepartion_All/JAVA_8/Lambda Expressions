@@ -1,0 +1,7 @@
+⭐⭐Lambda Expressions ⭐⭐
+
+A Lambda Expression is a short way to implement a Functional Interface (an interface with one abstract method).
+
+It removes the need for anonymous inner classes and makes code more readable.
+
+Syntax

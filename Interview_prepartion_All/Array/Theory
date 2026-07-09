@@ -1,0 +1,156 @@
+⭐⭐Array⭐⭐
+
+An array is a fixed-size data structure that stores elements of the same data type in contiguous memory locations.
+
+int[] arr = new int[5];
+==========================================================================================================
+
+✔ Key Points to Remember
+👉Index starts from 0
+👉Default values: int → 0
+👉(Array provides fast access because elements are stored in contiguous memory locations)
+👉boolean → false
+👉object → null
+👉Size is fixed (cannot grow dynamically)
+👉Faster access using index → O(1)
+2. Time Complexity
+
+You should be able to say:
+
+Access → O(1)
+Search → O(n)
+Insert/Delete → O(n)
+------------------------------------
+2. Types of Arrays
+
+✔ 1D Array
+int[] arr = {1, 2, 3, 4};
+
+✔ 2D Array
+
+1)         int[][] matrix = {
+         {1, 2},
+         {3, 4}
+          };
+
+2)   int[][] matrix = new int[3][3];  
+--------------------------------------
+
+
+
+✔ Array vs ArrayList (VERY IMPORTANT) 
+
+
+| Feature     | Array             | ArrayList       |
+| ----------- | ----------------- | --------------- |
+| Size        | Fixed             | Dynamic         |
+| Performance | Faster            | Slightly slower |
+| Type        | Primitive allowed | Objects only    |
+
+
+
+| Feature            | Array              | ArrayList     | LinkedList            |
+| ------------------ | ------------------ | ------------- | --------------------- |
+| Size               | Fixed              | Dynamic       | Dynamic               |
+| Data Type          | Primitive + Object | Object only   | Object only           |
+| Access Time        | Fast (O(1))        | Fast (O(1))   | Slow (O(n))           |
+| Insert/Delete      | Slow (O(n))        | Slow (O(n))   | Fast (O(1))           |
+| Memory             | Less               | Moderate      | More (extra pointers) |
+| Internal Structure | Continuous memory  | Dynamic array | Nodes with pointers   |
+
+🔹 1. Array
+
+Definition:
+A fixed-size data structure that stores elements of the same type.
+
+Key Points:
+
+Size is fixed (cannot grow/shrink)
+Can store primitive types + objects
+Fast access using index → O(1)
+Insert/delete is costly → O(n) (due to shifting)
+
+Example:
+
+int[] arr = new int[5];
+arr[0] = 10;
+🔹 2. ArrayList (from Java Collections)
+
+Definition:
+A resizable array (dynamic array) implementation of List.
+
+Key Points:
+
+Size is dynamic
+Stores only objects (use wrappers like Integer)
+Fast access → O(1)
+Insert/delete in middle → O(n) (shifting required)
+Internally uses array
+
+Example:
+
+ArrayList<Integer> list = new ArrayList<>();
+list.add(10);
+
+🔹 3. LinkedList (from Java Collections)
+
+Definition:
+A doubly linked list implementation of List.
+
+Key Points:
+
+Size is dynamic
+Stores objects only
+Slow access → O(n) (no direct index access)
+Fast insert/delete → O(1) (no shifting, just pointer change)
+Uses nodes (data + next + prev)
+
+Example:
+
+LinkedList<Integer> list = new LinkedList<>();
+list.add(10);
+
+
+____________________________-
+
+👉 "Array can store both primitive and object types directly, whereas ArrayList can only store objects, 
+so primitives are converted into wrapper classes using autoboxing."
+
+
+
+
+
+
+
+========================================================================================================================
+
+
+
+
+
+
+👉 What is Autoboxing?
+
+Automatic conversion of primitive → wrapper class
+
+int a = 10;
+Integer obj = a;   // autoboxing
+
+
+Why Array Size is Fixed?
+
+👉 This is a favorite question
+
+Answer:
+
+"Because memory is allocated at compile time (or fixed allocation), so size cannot be changed dynamically."
+
+------------------------------------------------------------------------------------------------------------------------
+
+which is better ArrayList or LinkedList?
+
+ArrayList is better for fast access and read-heavy operations, while LinkedList is better for frequent insertions and deletions.
+
+------------------------------------------------------------------------------------------------------------------------
+
+

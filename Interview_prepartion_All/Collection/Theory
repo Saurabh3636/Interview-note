@@ -1,0 +1,216 @@
+
+✅ Collections Framework ⭐ (VERY IMPORTANT)
+List vs Set vs Map
+ArrayList vs LinkedList
+HashMap vs Hashtable vs ConcurrentHashMap
+HashMap internal working (must know!)
+Fail-fast vs Fail-safe
+What happens when two threads access same object?
+
+List → ArrayList, LinkedList
+Set → HashSet, TreeSet
+Map → HashMap, TreeMap
+
+👉 Key concepts:
+
+HashSet vs HashMap
+
+👉 Interview twist:
+
+Why HashMap is not thread-safe?
+
+
+HashMap vs ConcurrentHashMap
+HashSet internal working
+equals() vs hashCode()
+Hash Collision
+Comparable vs Comparator
+ConcurrentModificationException
+TreeMap vs HashMap
+TreeSet vs HashSet
+Default capacity of ArrayList
+Load factor in HashMap (0.75)
+Bucket, Hashing, Red-Black Tree
+
+=====================JAVA COLLECTION====================================
+
+The Java Collection Framework (JCF) is a set of classes and interfaces
+ provided by Java to store, manage, and manipulate groups of objects efficiently.
+
+Instead of creating your own data structures, Java provides ready-made collections such as:
+
+ArrayList
+LinkedList
+HashSet
+TreeSet
+HashMap
+Queue
+
+Why do we use Collections?
+
+Collections help us:
+
+Store multiple objects dynamically
+Search data efficiently
+Insert and delete data easily
+Sort and manipulate data
+Reduce coding effort
+
+Collection Framework Hierarchy:
+
+Iterable
+   |
+Collection (Interface)
+   |
+--------------------------------
+|              |              |
+List           Set           Queue
+|              |              |
+ArrayList      HashSet       PriorityQueue
+LinkedList     LinkedHashSet
+Vector         TreeSet
+
+Map (Separate Interface)
+|
+HashMap
+LinkedHashMap
+TreeMap
+Hashtable
+
+
+
+=======================================
+
+1) 
+
+1. ArrayList
+
+
+Internal Working
+
+Uses a dynamic array internally.
+Stores elements in contiguous memory locations.
+Default capacity = 10.
+When full, creates a larger array and copies old data.
+
+ArrayList<Integer> list = new ArrayList<>();
+
+
+When to Use:
+Frequent reads.
+Less insertion/deletion.
+============================================
+2. LinkedList
+Internal Working
+
+Uses Doubly Linked List.
+
+Each node contains:
+
+Each node stores data + previous + next reference.
+
+When to Use
+Frequent insertion/deletion
+
+Example:
+LinkedList<String> list = new LinkedList<>();
+null <- [10] <-> [20] <-> [30] -> null
+============================================
+
+3) Vector
+
+Internal Working
+
+Similar to ArrayList.
+Synchronized (thread-safe).
+
+Time Complexity
+
+Same as ArrayList.
+
+When to Use
+
+Legacy applications.
+Vector<Integer> v = new Vector<>();
+===========================================
+4)  Stack
+
+Internal Working
+
+Extends Vector.
+Follows LIFO (Last In First Out).
+Stack is a LIFO (Last In, First Out) data structure. The element inserted last is removed first.
+=================================================
+5) HashSet
+
+Internal Working
+
+Uses HashMap internally.
+No duplicates.
+Unordered.
+
+How does HashSet prevent duplicates?
+
+Uses hashCode()
+Then checks equals()
+
+
+===============================================
+
+
+6)   LinkedHashSet
+Maintains insertion order.
+Slightly slower than HashSet.
+
+=============================================
+
+7)  TreeSet
+Stores data in sorted order.
+Uses Red-Black Tree.
+
+
+==========================================
+
+8)  HashMap
+
+Internal Working
+
+Stores data as key-value pairs.
+Uses hashing.
+Allows one null key and multiple null values.
+
+===========================
+
+9)  LinkedHashMap
+Maintains insertion order.
+
+
+==================================
+
+
+10)  TreeMap
+Sorted by key.
+Uses Red-Black Tree.
+
+=========================================
+
+
+11)  ConcurrentHashMap (Very Important)
+Why not HashMap in multithreading?
+
+HashMap is not thread-safe.
+
+ConcurrentHashMap 
+Thread-safe.
+Uses bucket-level locking.
+Better performance than Hashtable.
+
+
+
+==========================================
+
+
+
+
+
+

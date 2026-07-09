@@ -1,0 +1,761 @@
+✅ Multithreading & Concurrency ⭐
+Thread lifecycle 
+Runnable vs Thread
+Synchronization
+synchronized vs Lock
+volatile keyword
+ExecutorService / Thread pool
+Deadlock
+What is race condition?
+
+
+👉 Expect real-world questions like “how to handle concurrent requests”.
+
+
+
+
+
+-----------------------------------------------------------------------------------------------
+
+👉What is a Thread?
+
+A Thread is the smallest unit of execution inside a process.
+
+Think like this:
+
+A Process = complete application/program
+A Thread = small task running inside that application
+
+Example:
+
+In a banking app:
+One thread handles login
+One thread processes payment
+One thread sends notifications
+
+Java supports multithreading so multiple tasks can run concurrently.
+
+
+----------------------------------------------------------------------------------------------
+
+👉Process vs Thread
+
+| Feature           | Process                                         | Thread                              |
+| ----------------- | ----------------------------------------------- | ----------------------------------- |
+| Definition        | Independent program                             | Smallest execution unit             |
+| Memory            | Separate memory                                 | Shared memory                       |
+| Communication     | IPC required                                    | Easy communication                  |
+| Creation Cost     | High                                            | Low                                 |
+| Context Switching | Slower                                          | Faster                              |
+| Resource Sharing  | No                                              | Yes                                 |
+| Isolation         | High                                            | Low                                 |
+| Failure Impact    | One process crash usually doesn’t affect others | One thread crash can affect process |
+| Execution         | Heavyweight                                     | Lightweight                         |
+
+
+
+
+Simple Example
+Opening Chrome = Process
+Multiple tabs in Chrome = Threads
+
+
+----------------------------------------------
+
+👉 Ways to Create Thread in Java
+
+There are mainly 3 ways:
+
+1)Extending Thread
+2)Implementing Runnable
+3)Using Callable + Future
+
+1. Extending Thread Class
+
+Here we inherit the Thread class and override run().
+
+class MyThread extends Thread {
+
+    @Override
+    public void run() {
+        System.out.println("Thread is running");
+    }
+
+    public static void main(String[] args) {
+
+        MyThread t1 = new MyThread();
+
+        t1.start();
+    }
+}
+
+🔹Important*****
+
+start() creates a new thread
+run() contains task logic
+
+🔹Output : 
+Thread is running
+
+🔹Limitation
+
+Java does not support multiple inheritance, so extending Thread is less preferred.
+
+2. Implementing Runnable
+
+Most preferred approach.
+
+class MyRunnable implements Runnable {
+
+    @Override
+    public void run() {
+        System.out.println("Runnable thread running");
+    }
+
+    public static void main(String[] args) {
+
+        MyRunnable obj = new MyRunnable();
+
+        Thread t1 = new Thread(obj);
+
+        t1.start();
+    }
+}
+
+
+👉Why Preferred?
+Supports multiple inheritance
+Better design
+Separates task and thread
+
+
+👉Difference Between Thread and Runnable
+
+| Thread                     | Runnable                   |
+| -------------------------- | -------------------------- |
+| Thread itself defines task | Runnable only defines task |
+| Uses inheritance           | Uses interface             |
+| Less flexible              | More flexible              |
+| Not preferred              | Preferred                  |
+
+
+
+3. Using Callable + Future
+
+Runnable cannot return value.
+
+Callable:
+
+Returns value
+Can throw exception
+
+Used with Future.
+
+import java.util.concurrent.*;
+
+class MyCallable implements Callable<String> {
+
+    @Override
+    public String call() {
+        return "Task Completed";
+    }
+
+    public static void main(String[] args) throws Exception {
+
+        ExecutorService service =
+                Executors.newFixedThreadPool(1);
+
+        Future<String> future =
+                service.submit(new MyCallable());
+
+        String result = future.get();
+
+        System.out.println(result);
+
+        service.shutdown();
+    }
+}
+
+---------------
+Output
+Task Completed
+--------------
+
+👉newFixedThreadPool(1)
+
+ExecutorService service =
+        Executors.newFixedThreadPool(1);
+Creates a thread pool with exactly 1 worker thread.
+If multiple tasks are submitted, they are queued and executed one by one.
+If the thread dies due to an exception, the pool creates a new thread.
+
+👉newSingleThreadExecutor()
+ExecutorService service =
+        Executors.newSingleThreadExecutor();
+Also uses one worker thread.
+Tasks execute sequentially in submission order.
+Guarantees only one thread is active.
+
+👉In interviews, you can say:
+
+newFixedThreadPool(n) creates a pool with n worker threads.
+newSingleThreadExecutor() is a special case that uses exactly one thread and executes tasks sequentially.
+
+👉Future
+Interview one-liner
+
+Future is an object that represents the pending result of an asynchronous computation. It allows us
+ to check task status, wait for completion, cancel the task, and retrieve the result using get()
+
+-------------------------------------------------------------------------------
+👉Runnable vs Callable
+
+| Feature          | Runnable | Callable |
+| ---------------- | -------- | -------- |
+| Return Value     | No       | Yes      |
+| Throws Exception | No       | Yes      |
+| Method           | run()    | call()   |
+
+
+
+------------------------------------------
+
+👉Thread Lifecycle
+
+Java thread goes through different states.
+
+NEW → RUNNABLE → RUNNING → WAITING/TIMED_WAITING → TERMINATED
+
+1. NEW State
+
+Thread object created but not started.
+
+Thread t1 = new Thread();
+
+State:
+
+NEW
+
+2. RUNNABLE State
+
+After calling start().
+
+t1.start();
+
+Now thread is ready to run.
+
+State:
+
+RUNNABLE
+
+3. RUNNING State
+
+CPU starts executing thread.
+
+public void run() {
+    System.out.println("Running");
+}
+
+State:
+
+RUNNING
+
+4. WAITING State
+
+Thread waits indefinitely until another thread wakes it.
+
+Example:
+
+wait();
+join();
+
+State:
+
+WAITING
+
+5. TIMED WAITING State
+
+Thread waits for specific time.
+
+Example:
+
+Thread.sleep(2000);
+
+State:
+
+TIMED_WAITING
+
+6. TERMINATED State
+
+Thread execution completed.
+
+TERMINATED
+
+
+👉Thread Lifecycle Diagram
+        +------+
+        | NEW  |
+        +------+
+            |
+         start()
+            |
+            v
+     +-------------+
+     | RUNNABLE    |
+     +-------------+
+            |
+       CPU Assigned
+            |
+            v
+      +-----------+
+      | RUNNING   |
+      +-----------+
+        /      \
+ wait()        sleep()
+   /              \
+  v                v
+WAITING      TIMED_WAITING
+      \        /
+       \      /
+        v    v
+      RUNNABLE
+           |
+      task complete
+           |
+           v
+     +------------+
+     | TERMINATED |
+     +------------+
+
+
+👉 Difference Between start() and run()
+
+| start()               | run()                   |
+| --------------------- | ----------------------- |
+| Creates new thread    | Normal method call      |
+| Executes concurrently | Executes in same thread |
+
+
+
+
+
+| Feature                            | `wait()`                   | `sleep()`           | `join()`                          |
+| ---------------------------------- | -------------------------- | --------------------| --------------------------------- |
+| Class                              | `Object`                   | `Thread`            | `Thread`                          |
+| Releases lock?                     | ✅ Yes                     | ❌ No               | ❌ No                            |
+| Must be inside synchronized block? | ✅ Yes                     | ❌ No               | ❌ No                            |
+| Purpose                            | Inter-thread communication | Pause current thread | Wait for another thread to finish |
+| Wakes up by                        | `notify()` / `notifyAll()` | Time expires         | Target thread completes           |
+
+Interview One-Liner
+sleep() → pauses the current thread for a fixed time and does not release locks.
+wait() → releases the lock and waits for notify()/notifyAll().
+join() → makes one thread wait until another thread completes execution.
+
+
+Example:
+
+t1.start(); // multithreading
+t1.run();   // normal method
+
+2. Difference between sleep() and wait()
+
+| sleep()               | wait()                              |
+| --------------------- | ----------------------------------- |
+| Thread class method   | Object class method                 |
+| Does not release lock | Releases lock                       |
+| Used for delay        | Used for inter-thread communication |
+
+
+
+👉Why Multithreading?
+
+Better performance
+Parallel task execution
+Better CPU utilization
+Responsive applications
+
+Example:
+
+File download
+Gaming
+Banking
+Chat apps
+
+
+
+-------------------------------------------------------------------
+
+👉Synchronization in Java
+
+Synchronization is used to control multiple threads accessing shared resources at the same time.
+
+It helps avoid:
+
+Data inconsistency
+Race condition
+Thread interference
+---------------------------------------------
+👉Why Synchronization is Needed?
+
+Suppose two threads update same bank account simultaneously.
+
+Without synchronization:
+
+Thread-1 balance = 1000
+Thread-2 balance = 1000
+
+Both withdraw 800
+
+Final balance becomes incorrect
+
+This problem is called:
+
+Race Condition
+
+When multiple threads access and modify shared data simultaneously causing unexpected result.
+-------------------------------------------------------------------------------------------------
+
+3. synchronized keyword
+
+Used to avoid race condition.
+
+class Counter {
+    int count = 0;
+
+    synchronized void increment() {
+        count++;
+    }
+}
+
+Race Condition
+
+When multiple threads modify shared data simultaneously causing incorrect result.
+
+Example:
+Two threads incrementing same variable.
+
+Deadlock
+
+Two threads waiting for each other forever.
+
+Example:
+Thread1 holds LockA waiting for LockB
+Thread2 holds LockB waiting for LockA
+
+👉Synchronization Types
+
+Method synchronization
+Block synchronization
+Static synchronization
+
+
+
+------------------------------------------------------------------
+
+👉 volatile Keyword in Java
+
+volatile is used in multithreading to make sure that:
+
+changes made by one thread are immediately visible to other threads.
+
+Why volatile is Needed?
+
+Each thread can keep its own local copy (cache) of variables.
+
+So:
+
+Thread-1 changes variable
+Thread-2 may still see old value
+
+This creates:
+
+Visibility issue
+
+volatile solves this problem.
+
+EXAMPLE : 
+
+class Shared {
+
+    volatile boolean flag = true;
+
+    public void run() {
+
+        System.out.println("Thread started");
+
+        while(flag) {
+
+        }
+
+        System.out.println("Thread stopped");
+    }
+}
+
+
+Now:
+
+When one thread updates flag
+Other threads immediately see latest value
+
+
+-----------------------------------------------
+
+Deadlock in Java
+
+A Deadlock occurs when:
+
+Two or more threads wait forever for each other’s lock and none of them can proceed.
+
+Simple Definition
+Thread-1 waiting for Thread-2 lock
+Thread-2 waiting for Thread-1 lock
+
+Both threads become stuck permanently.
+
+Real-Life Example
+
+Imagine:
+
+Person A has Pen and needs Paper
+Person B has Paper and needs Pen
+
+Both wait forever.
+
+This is Deadlock.
+
+
+
+--------------------------------------------------------------------
+
+
+ 👉ConcurrentHashMap in Java
+
+ConcurrentHashMap is a thread-safe version of HashMap.
+
+It allows:
+
+Multiple threads to read/write simultaneously
+Better performance than Hashtable
+
+ConcurrentHashMap works using:
+
+1)Hashing
+2)Bucket-level locking
+3) CAS (Compare And Swap) //// ---- Update value only if current value is unchanged.
+4)Concurrent reads/writes
+
+Exacmple for read/writes
+Multiple threads can:
+
+read simultaneously
+write simultaneously (different buckets)
+
+
+Goal:
+
+Allow multiple threads to work simultaneously safely.
+
+WORKING : 
+put(key,value)
+      ↓
+Generate hash
+      ↓
+Find bucket
+      ↓
+Bucket empty?
+   YES → CAS insert
+   NO  → Lock bucket only
+      ↓
+Insert/Update node
+
+
+👉Resizing/Rehashing
+
+When map becomes full:
+
+Resize happens
+
+New bigger array created.
+
+ConcurrentHashMap supports:
+
+Parallel resizing
+
+Multiple threads help during resize.
+
+
+----------------------------------------------------------------------
+
+1. ExecutorService
+
+ExecutorService is a framework used to manage and execute threads efficiently.
+
+Instead of manually creating threads:
+
+Thread t = new Thread(task);
+t.start();
+
+We use:
+
+ExecutorService service =
+        Executors.newFixedThreadPool(5);
+
+service.submit(task);
+
+Why Use ExecutorService?
+
+Problems with manual thread creation:
+
+Too many threads consume memory
+Thread creation is expensive
+Difficult lifecycle management
+
+ExecutorService solves this by:
+
+Reusing threads
+Managing queue
+Improving performance
+
+
+2. ThreadPool
+
+ThreadPool is:
+
+Group of reusable worker threads
+
+Instead of creating new thread for every task:
+
+Existing thread reused
+Why ThreadPool?
+
+Creating threads repeatedly is costly.
+
+ThreadPool:
+
+Saves memory
+Improves performance
+Controls thread count
+Types of ThreadPool
+
+Fixed Thread Pool
+
+Fixed number of threads.
+
+Executors.newFixedThreadPool(5)
+
+Use:
+
+When workload is stable
+
+Cached Thread Pool
+
+Creates threads dynamically.
+
+Executors.newCachedThreadPool()
+
+Use:
+
+Short-lived asynchronous tasks
+
+Single Thread Executor
+
+Only one thread.
+
+Executors.newSingleThreadExecutor()
+
+Tasks execute sequentially.
+
+Scheduled Thread Pool
+
+Runs tasks after delay.
+
+Executors.newScheduledThreadPool(2)
+
+ThreadPool Flow
+Task arrives
+    ↓
+Placed in queue
+    ↓
+Available thread picks task
+    ↓
+Thread reused for next task
+
+
+Real-Time Example
+
+UPI system:
+
+Thousands of requests
+ThreadPool handles requests efficiently
+
+
+
+---
+
+3. CompletableFuture
+
+Used for:
+
+Asynchronous and non-blocking programming
+
+Introduced in Java 8.
+
+Why CompletableFuture?
+
+Normal multithreading:
+
+Complex callbacks
+Difficult chaining
+
+CompletableFuture:
+
+Easier async programming
+Combines multiple tasks
+Better readability
+
+
+
+
+----------------
+Concurrency in Java
+
+Concurrency means multiple tasks progressing at the same time.
+
+It allows better CPU utilization and faster application performance.
+
+Example:
+
+Multiple users accessing banking application simultaneously
+Parallel API calls
+Processing large data in background
+
+Multithreading vs Concurrency
+
+| Multithreading             | Concurrency                      |
+| -------------------------- | -------------------------------- |
+| Multiple threads execution | Managing multiple tasks together |
+| Technical implementation   | Broader concept                  |
+| Uses threads               | Can use async/event-driven also  |
+
+
+
+
+
+-------------------------------------------
+If interviewer asks:
+“How did you use multithreading in project?”
+
+You can answer:
+
+“Used ExecutorService and CompletableFuture in Spring Boot APIs for parallel processing, async tasks, and improving response time.”
+
+
+
+
+
+
+
+
+
+

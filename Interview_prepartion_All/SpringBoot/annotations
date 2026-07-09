@@ -1,0 +1,84 @@
+
+
+
+⭐What is IoC Container?
+
+IoC Container is the Spring component that creates, manages, and injects Beans, reducing manual object creation 
+and coupling between classes.
+
+IoC (Inversion of Control) Container is Spring's object factory.
+
+💡Its responsibilities:
+
+                Application Starts
+                        │
+                        ▼
+              Spring IoC Container
+                        │
+        ┌───────────────┼───────────────┐
+        │               │               │
+        ▼               ▼               ▼
+   @Controller     @Service      @Repository
+ UserController   UserService     UserDao
+        │               │               │
+        └───────────────┼───────────────┘
+                        │
+                  Creates Beans
+                        │
+                        ▼
+                Stores in Container
+                        │
+                        ▼
+                  @Autowired
+                        │
+                        ▼
+ UserController ──────► UserService
+                            │
+                            ▼
+                         UserDao
+
+Think of it as:
+
+"A warehouse where Spring keeps all application objects (Beans)."
+
+
+===========================================================================================================================
+
+⭐@Bean 
+
+
+@Bean is used to manually create and register an object in the Spring IoC Container
+ so that Spring can manage and inject(@Autowired) it wherever needed.
+
+Why use @Bean?
+
+1)Third-party classes (cannot add @Component)
+
+@Bean
+public RestTemplate restTemplate() {
+    return new RestTemplate();
+}
+
+2)Custom configuration
+
+@Bean
+public DataSource dataSource() {
+    DataSource ds = new DataSource();
+    ds.setUrl("jdbc:mysql://localhost:3306/test");
+    return ds;
+}
+
+
+==============================================================================================================================
+
+⭐
+@RestController
+@Controller
+@RequestMapping
+@GetMapping
+@PostMapping
+@Configuration
+@Bean
+@SpringBootApplication
+@Qualifier
+@Primary

@@ -1,0 +1,442 @@
+1) JVM, JRE, JDK (difference) 
+
+JDK
+ └── JRE
+      └── JVM
+      
+JVM is a virtual machine that runs Java bytecode and converts it into machine code that the operating system can execute.
+
+Why JVM?
+It converts bytecode (.class files) into machine code that the CPU understands.
+Provides:
+
+Memory management
+Garbage Collection
+Thread management
+Security
+
+1. Platform Independence
+
+Compile once:
+
+Test.class
+ 
+Run anywhere:
+
+Windows
+Linux
+macOS
+
+Because each OS has its own JVM.
+
+Write Once, Run Anywhere (WORA)
+
+
+2. JRE (Java Runtime Environment)
+
+JRE = JVM + Libraries required to run Java applications.
+
+Contains:
+
+JVM
+Java class libraries
+Supporting files
+
+If you only want to run Java applications, JRE is enough.
+
+JRE
+ ├── JVM
+ └── Java Libraries
+
+ 3. JDK (Java Development Kit)
+
+JDK = JRE + Development Tools
+
+Contains:
+
+JRE
+JVM
+Compiler (javac)
+Debugger
+Javadoc
+Other development tools
+
+Used by developers to write, compile, and run Java code.
+
+JDK
+ ├── JRE
+ │    ├── JVM
+ │    └── Libraries
+ └── Development Tools
+      ├── javac
+      ├── javadoc
+      └── debugger
+
+
+| Feature     | JVM                  | JRE                                       | JDK                                   |
+| ----------- | -------------------- | ----------------------------------------- | ------------------------------------- |
+| Full Form   | Java Virtual Machine | Java Runtime Environment                  | Java Development Kit                  |
+| Purpose     | Runs Java bytecode   | Provides environment to run Java programs | Used to develop and run Java programs |
+| Contains    | JVM only             | JVM + Libraries                           | JRE + Development Tools               |
+| Compilation | ❌ No               | ❌ No                                     | ✅ Yes                                 |
+| Execution   | ✅ Yes              | ✅ Yes                                    | ✅ Yes                                 |
+| Tools       | None                 | None                                      | javac, javadoc, jar, jdb, etc.        |
+
+
+
+
+2) JIT (Just-In-Time) Compiler
+
+Identifies frequently used code and compiles it into native machine code.
+
+Benefits:
+
+Faster execution
+Better performance
+
+Interview answer:
+
+JIT improves JVM performance by compiling frequently executed bytecode into native machine code.
+
+
+
+
+
+
+3)Heap vs Stack
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 10;              // Stack
+        Employee emp = new Employee(); // Reference in Stack, Object in Heap
+    }
+}
+
+Stack Memory                    Heap Memory
+-------------                  ----------------
+x = 10
+emp -----------┐               Employee Object
+               └-------------> [instance variables]
+
+
+
+ Stack memory stores method calls, local variables, and object references. It is thread-specific and automatically cleared when a method ends.
+
+Heap memory stores objects and instance variables. It is shared among threads and managed by the Garbage Collector.
+
+
+Q: Why is Stack faster than Heap?
+
+A: Stack uses a Last-In-First-Out (LIFO) structure, so memory allocation and deallocation are very fast.
+ Heap requires dynamic memory management and garbage collection, which makes it comparatively slower.
+
+=====================================================================================================================================================
+
+
+4)Garbage Collection basics
+
+Garbage Collection is the process by which the JVM automatically removes objects from heap memory that are no longer being used.
+
+GC automatically frees memory occupied by unreachable objects.
+
+
+
+
+5) Wrapper classes (Integer, Double)
+
+Wrapper classes convert primitive data types into objects.
+
+❌ Not allowed:
+
+ArrayList<int> list = new ArrayList<>();
+
+✅ Allowed:
+
+ArrayList<Integer> list = new ArrayList<>();
+list.add(10);
+
+👉 Autoboxing
+
+Java automatically converts a primitive into its wrapper object.
+
+Integer num = 100;
+
+Internally:
+
+Integer num = Integer.valueOf(100);
+
+
+👉Unboxing
+
+Java automatically converts a wrapper object to a primitive.
+Integer num = 100;
+int x = num;
+
+
+
+Why Do We Need Wrapper Classes?
+
+Collections can store only objects, not primitives.
+
+6) What is memory leak?
+
+
+
+A memory leak occurs when objects are no longer needed by the application but are still referenced, 
+so the Garbage Collector cannot remove them.
+
+As a result:
+
+Heap memory keeps growing.
+Garbage Collection runs more frequently.
+Application performance degrades.
+
+Eventually, it may throw:
+java.lang.OutOfMemoryError: Java heap space
+
+7) static , final , this, super
+
+
+👉static
+
+Belongs to the class rather than an object and is shared among all instances.
+
+👉final
+
+Used to restrict modification. A final variable cannot be reassigned, a final method cannot be overridden, 
+and a final class cannot be inherited.
+
+👉this
+
+Refers to the current object of the class.
+
+👉super
+
+Refers to the immediate parent class object and is used to access parent class members and constructors.
+
+================================================================================================================
+
+8) HashMap vs Hashtable vs ConcurrentHashMap
+
+| Feature         | HashMap     | Hashtable         | ConcurrentHashMap          |
+| --------------- | ----------- | ----------------- | -------------------------- |
+| Thread Safe     | ❌ No        | ✅ Yes          | ✅ Yes                      |
+| Performance     | Fastest     | Slow              | Fast                       |
+| Null Key        | ✅ 1 allowed | ❌ Not allowed  | ❌ Not allowed              |
+| Null Value      | ✅ Multiple  | ❌ Not allowed  | ❌ Not allowed              |
+| Synchronization | None        | Entire map locked | Bucket-level locking + CAS |
+| Introduced      | Java 1.2    | Legacy            | Java 5                     |
+
+
+===================================================================================================================
+
+🔹 9. Why String is Immutable (VERY IMPORTANT)
+
+👉Security (used in URLs, DB connections, file paths)
+
+If strings could be changed after creation, it could lead to serious vulnerabilities.
+
+Example:
+A string used as a filename, URL, or database query might be altered unexpectedly.
+
+Immutability ensures:
+
+Once created, the value cannot be tampered with.
+Safe usage in sensitive contexts like file paths, network connections, etc.
+
+👉Thread-safe (no synchronization needed)
+In multi-threaded programs, multiple threads may access the same string.
+
+Because strings are immutable :
+
+No thread can modify it
+No need for synchronization
+
+
+
+👉String pool optimization (memory saving)
+String a = "hello";
+String b = "hello";
+Instead of creating two objects:
+
+Both a and b refer to the same memory
+
+This is only safe because the string cannot change.
+
+===============================================================================================================================
+
+
+10)   
+
+ Array vs ArrayList  vs LinkedList (VERY IMPORTANT) 
+
+
+| Feature     | Array             | ArrayList       |
+| ----------- | ----------------- | --------------- |
+| Size        | Fixed             | Dynamic         |
+| Performance | Faster            | Slightly slower |
+| Type        | Primitive allowed | Objects only    |
+
+
+
+| Feature            | Array              | ArrayList     | LinkedList            |
+| ------------------ | ------------------ | ------------- | --------------------- |
+| Size               | Fixed              | Dynamic       | Dynamic               |
+| Data Type          | Primitive + Object | Object only   | Object only           |
+| Access Time        | Fast (O(1))        | Fast (O(1))   | Slow (O(n))           |
+| Insert/Delete      | Slow (O(n))        | Slow (O(n))   | Fast (O(1))           |
+| Memory             | Less               | Moderate      | More (extra pointers) |
+| Internal Structure | Continuous memory  | Dynamic array | Nodes with pointers   |
+
+--========================================================================================================================
+11)  what happen internally when you put() and get() data from a HashMap ?
+
+hashCode() → find bucket
+equals() → find exact key
+
+
+When put() is called, HashMap calculates the key's hashCode(), determines the bucket index, and stores the key-value pair 
+in that bucket. If another key maps to the same bucket, a collision occurs and entries are stored in a linked list
+ (or a Red-Black Tree in Java 8+ when collisions are high).
+
+
+When get() is called, HashMap again calculates the hash, finds the bucket, and uses both hashCode() and equals() 
+to locate the correct key and return its value. Average time complexity for both operations is O(1).
+
+==========================================================================================================================
+
+12 )   == vs equals() vs hashCode()
+
+| Feature     | `==`                                      | `equals()`              | `hashCode()`                 |
+| ----------- | ----------------------------------------- | ----------------------- | ---------------------------- |
+| Purpose     | Compares references (or primitive values) | Compares object content | Generates integer hash value |
+| Return Type | boolean                                   | boolean                 | int                          |
+| Used For    | Reference comparison                      | Logical equality        | Hash-based collections       |
+| Overridable | ❌ No                                      | ✅ Yes                   | ✅ Yes                        |
+
+==================================================================================================================================
+
+13) How does HashSet prevent duplicates internally?
+
+14) Runnable , callable and future when would you use each ?
+
+Runnable
+
+Used when you want to execute a task in a separate thread and don't need to return a result.
+
+
+Callable
+
+Used when a task needs to return a result or throw an exception.
+
+Future
+
+Represents the result of an asynchronous computation.
+
+
+===========================================================================================================================
+
+
+15)  what happen when you put() and get() data from HashMap ?
+
+HashMap uses:
+
+hashCode() → Find bucket
+equals() → Find exact key inside bucket
+
+Interview answer:
+
+HashMap first uses hashCode() to locate the bucket and then uses equals() to identify the exact key within that bucket.
+ During put(), it stores or updates the entry. During get(), it retrieves the value associated with the matching key.
+
+=============================================================================================================================
+16) Difference between == , equals(), and HashCode() ?
+
+== compares object references (memory locations). equals() compares object content or logical equality. 
+hashCode() returns an integer hash value used by collections like HashMap and HashSet. Hash-based 
+collections first use hashCode() to locate a bucket and then use equals() to verify equality.
+ If two objects are equal according to equals(), they must return the same hashCode().
+==========================================================================================================================
+
+17)how does hashSet prevent duplicate element internally ?
+
+HashSet prevents duplicates by using an internal HashMap. When an element is added,
+ HashSet uses the element's hashCode() to find the bucket and then uses equals() to check whether 
+ an equivalent element already exists. If it does, the new element is not added; otherwise, it is stored.
+
+
+ =======================================================================================================================
+18)what is final , finally and finalize 
+
+1. final (Keyword)
+
+final is used to restrict modification.
+
+*Final Variable
+final int x = 10;
+
+// x = 20; // Compilation Error
+
+Value cannot be changed.
+
+*Final Method
+class Parent {
+    final void show() {
+        System.out.println("Show");
+    }
+}
+
+class Child extends Parent {
+    // show() cannot be overridden
+}
+
+A final method cannot be overridden.
+
+*Final Class
+final class A {
+}
+// class B extends A {} // Compilation Error
+
+A final class cannot be inherited.
+
+Example: String is a final class.
+
+
+2)  2. finally (Block)
+
+finally is used with try-catch.
+
+It executes whether an exception occurs or not.
+
+try {
+    int x = 10 / 0;
+} catch (Exception e) {
+    System.out.println("Exception");
+} finally {
+    System.out.println("Always executes");
+}
+
+Output:
+
+Exception
+Always executes
+
+
+3. finalize() (Method)
+
+finalize() is a method of Object class.
+
+@Override
+protected void finalize() throws Throwable {
+    System.out.println("Object is being garbage collected");
+}
+
+It was called by the Garbage Collector before reclaiming an object.
+
+
+
+================================================================================================================
+
+
+18)  what are access modifier in java ?
+19) checked and unchecked exception ?
